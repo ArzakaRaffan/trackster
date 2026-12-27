@@ -82,7 +82,7 @@ Konteks tambahan (`Product.md`, `Decisions.md`, `Gotchas.md` hanya ada lokal —
 
 ## Domain Logic — Telegram tanpa AI
 
-- Pesan "deskripsi nominal [bank] [kemarin]" / "+pemasukan nominal" / `/hariini` / `/pagi` dijawab **tanpa AI** (`telegram/quick-log.ts` + `ingest/telegram-quick.service.ts`), lewat `IngestService` (kategori, alert, saldo sama dengan Shortcut). Parser sengaja konservatif: kalimat tanya / format ambigu tetap ke chat AI. Ubah aturan parser = tambah kasus di `quick-log.check.ts`.
+- Pesan "deskripsi nominal [bank] [kemarin]" / "+pemasukan nominal" / "/in pemasukan nominal" / `/hariini` / `/pagi` dijawab **tanpa AI** (`telegram/quick-log.ts` + `ingest/telegram-quick.service.ts`), lewat `IngestService` (kategori, alert, saldo sama dengan Shortcut). Parser sengaja konservatif: kalimat tanya / format ambigu tetap ke chat AI. Ubah aturan parser = tambah kasus di `quick-log.check.ts`.
 
 ## Gotcha Infrastruktur (jangan diulang!)
 

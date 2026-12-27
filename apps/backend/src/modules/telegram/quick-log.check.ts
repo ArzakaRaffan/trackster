@@ -28,6 +28,12 @@ ok('kopi 25rb kemarin', 'Kopi', 25000, null, 'expense', 1);
 ok('kemarin bensin 50rb jago', 'Bensin', 50000, 'JAGO', 'expense', 1);
 ok('+gaji 5jt', 'Gaji', 5000000, null, 'income');
 ok('+ freelance desain 1,2jt bca kemarin', 'Freelance desain', 1200000, 'BCA', 'income', 1);
+ok('/in gaji 5jt jago', 'Gaji', 5000000, 'JAGO', 'income');
+ok('/in@TracksterBot freelance 750rb kemarin', 'Freelance', 750000, null, 'income', 1);
+ok('/in +bonus 1jt', 'Bonus', 1000000, null, 'income');
+ok('/in uang saku 500', 'Uang saku', 500, null, 'income');
+no('/in');
+no('/info gaji 5jt');
 no('+');
 no('+berapa gajiku?');
 
