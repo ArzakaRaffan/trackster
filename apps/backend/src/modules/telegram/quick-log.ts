@@ -1,7 +1,7 @@
 import { Source } from '@prisma/client';
 
 // Catat cepat lewat Telegram tanpa AI: "kopi 25rb", "parkir 5000 jago", "/catat makan siang 35k", "kopi 25rb kemarin",
-// pemasukan diawali "+": "+gaji 5jt jago".
+// pemasukan diawali "+" atau "/in": "+gaji 5jt jago", "/in gaji 5jt jago".
 // Pesan yang tidak jelas formatnya tetap diteruskan ke chat AI — parser ini sengaja konservatif.
 
 export type QuickLog = { kind: 'expense' | 'income'; description: string; amount: number; source: Source | null; daysAgo: 0 | 1 };
@@ -32,8 +32,11 @@ export function parseAmount(token: string, unitToken?: string): { value: number;
 
 export function parseQuickLog(text: string): QuickLog | null {
   let t = text.trim().replace(/\s+/g, ' ');
-  const forced = /^\/catat(@\w+)?\b/i.test(t);
-  if (forced) t = t.replace(/^\/catat(@\w+)?\s*/i, '');
+  // /in = /catat khusus pemasukan, "+" di depannya boleh ada boleh nggak.
+  const forcedIncome = /^\/in(@\w+)?(\s|$)/i.test(t);
+  const forced = forcedIncome || /^\/catat(@\w+)?\b/i.test(t);
+  if (forced) t = t.replace(/^\/(catat|in)(@\w+)?\s*/i, '');
+  if (forcedIncome && !t.startsWith('+')) t = `+${t}`;
   if (!t || t.startsWith('/') || t.length > 80) return null;
   if (!forced && QUESTION.test(t)) return null;
   const kind = t.startsWith('+') ? 'income' : 'expense';
